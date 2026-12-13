@@ -10,7 +10,7 @@ tags:
 description: 记录一下本站的建立。
 ---
 
-【【二〇二六国家公祭日】听，蓝鱼在哭】 https://www.bilibili.com/video/BV1n9CkzEEmS/?share_source=copy_web&vd_source=a6c3222a87f5825a0b865157ee9a2aa8
+[【二〇二六国家公祭日】听，蓝鱼在哭](https://www.bilibili.com/video/BV1n9CkzEEmS/?share_source=copy_web&vd_source=a6c3222a87f5825a0b865157ee9a2aa8)
 
 2026年是南京大屠杀89周年，12月13日是第十三个南京大屠杀死难者国家公祭日。
 
