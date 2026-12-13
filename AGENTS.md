@@ -92,6 +92,14 @@ node node_modules\hexo-cli\bin\hexo clean
 
 另外，`themes/hsad/_config.yml` 已把上游仓库里的个人赞助信息换成中性示例，保留品牌名、配色和菜单结构。
 
+### 文章底部「上一篇 / 下一篇」与文章日期相反
+
+Hexo 生成文章时按日期**降序**排序（新→旧），所以 `page.prev` 指向时间**更晚**的文章，`page.next` 指向时间**更早**的文章。主题原先把 `page.prev` 标成「上一篇」，结果更早的文章被显示为「下一篇」，与读者的直觉相反。
+
+现已改为：`page.next`（更早）→「上一篇」，`page.prev`（更晚）→「下一篇」；跳过 `hide: true` 文章时也沿各自方向继续找（旧文方向走 `.next`，新文方向走 `.prev`）。改动在 `themes/hsad/layout/post.pug` 的文章尾部导航一段。
+
+`themes/hsad/` 和 `hexo-theme-hsad/` 两份模板已同步修改，从上游重新复制主题后需要重新应用这处改动。
+
 ### 主题与站点同名图片会互相覆盖
 
 主题副本原本带着 `themes/hsad/source/images/avatar.jpg` 和 `background.png`，与站点 `source/images/` 下的同名文件冲突。实测构建时**主题那份会覆盖站点那份**：站点头像换成新图后，`public/images/avatar.jpg` 仍是主题里的旧图。现已删除主题副本中的这两张图，头像和背景只由站点 `source/images/` 提供。

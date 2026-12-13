@@ -49,10 +49,12 @@ block content
         p.post-outline__title 本文导航
         nav.post-toc(data-post-toc)
           != desktopTocHtml
-  - var previousPost = page.prev
-  - while (previousPost && hsad_is_hidden(previousPost)) previousPost = previousPost.prev
-  - var nextPost = page.next
-  - while (nextPost && hsad_is_hidden(nextPost)) nextPost = nextPost.next
+  //- Hexo 按日期降序排文章（新→旧），故 page.prev 指向时间更晚的文章、page.next 指向时间更早的文章。
+  //- 「上一篇」取更早的文章（page.next，沿 next 跳过隐藏文章），「下一篇」取更晚的文章（page.prev）。
+  - var previousPost = page.next
+  - while (previousPost && hsad_is_hidden(previousPost)) previousPost = previousPost.next
+  - var nextPost = page.prev
+  - while (nextPost && hsad_is_hidden(nextPost)) nextPost = nextPost.prev
   if previousPost || nextPost
     nav.post-nav
       if previousPost
